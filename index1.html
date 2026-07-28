@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نتيجة الصف الثالث الثانوي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<!-- ملحوظة: مكتبة قراءة الإكسيل بقت بتتحمّل بس وقت فتح لوحة الإدارة، مش لكل زائر عادي -->
+
+<!-- ====== بيانات النتيجة (تتحط هنا أوتوماتيك بعد رفع ملف الإكسيل من لوحة الإدارة) ====== -->
+<script id="results-data" type="application/json">[]</script>
+<!-- ================================================================================= -->
+
+<style>
+  :root{
+    --paper:#F0E7D2;
+    --paper-deep:#E3D3A8;
+    --ink:#241E14;
+    --ink-soft:#5b5340;
+    --green:#0B4D3A;
+    --green-2:#146C50;
+    --green-deep:#082F23;
+    --gold:#AD8434;
+    --gold-light:#E3C878;
+    --red:#8E2A24;
+    --line: rgba(11,77,58,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  ::selection{ background:var(--gold-light); color:var(--green-deep); }
+
+  body{
+    background:
+      radial-gradient(1000px 500px at 50% -8%, #ffffff55, transparent),
+      repeating-linear-gradient(135deg, transparent 0 26px, rgba(11,77,58,0.025) 26px 27px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Cairo', sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .top-bar{
+    width:100%;
+    background:linear-gradient(180deg, var(--green-deep), var(--green));
+    color:#EFE3C2;
+    text-align:center;
+    font-size:12.5px;
+    padding:8px 10px;
+    letter-spacing:.6px;
+    font-weight:600;
+    border-bottom:2px solid var(--gold);
+  }
+
+  header.hero{
+    width:100%;
+    max-width:720px;
+    text-align:center;
+    padding:52px 20px 8px;
+    animation:riseIn .7s ease both;
+  }
+
+  .emblem{
+    width:76px; height:76px; margin:0 auto 18px;
+    animation:emblemSpin 30s linear infinite;
+  }
+  .emblem circle{ transform-origin:50% 50%; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px;
+    color:var(--green-deep);
+    background:#ffffff80;
+    border:1px solid var(--line);
+    padding:5px 16px;
+    border-radius:999px;
+    margin-bottom:16px;
+    font-weight:700;
+    letter-spacing:.3px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"◆"; font-size:7px; color:var(--gold);
+  }
+
+  h1{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(34px, 6vw, 52px);
+    line-height:1.15;
+    margin:0 0 10px;
+    color:var(--green-deep);
+    font-weight:700;
+  }
+  .sub{
+    color:var(--ink-soft);
+    font-size:16px;
+    margin:0 auto;
+    max-width:440px;
+    line-height:1.6;
+  }
+
+  .divider{
+    width:180px; height:14px; margin:22px auto 0;
+    background-image: radial-gradient(circle, var(--gold) 1.6px, transparent 1.8px);
+    background-size: 14px 14px;
+    background-position:center;
+    opacity:.75;
+  }
+
+  .card{
+    width:100%;
+    max-width:600px;
+    background:#FBF6E7;
+    border:1px solid var(--line);
+    border-radius:10px;
+    box-shadow:0 20px 45px -18px rgba(8,47,35,0.28), 0 2px 0 var(--gold-light) inset;
+    padding:30px;
+    margin:26px 16px 40px;
+    position:relative;
+    animation:riseIn .8s .1s ease both;
+  }
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    width:26px; height:26px;
+    border:1.5px solid var(--gold);
+    opacity:.55;
+  }
+  .card::before{ top:10px; right:10px; border-left:none; border-bottom:none;}
+  .card::after{ bottom:10px; left:10px; border-right:none; border-top:none;}
+
+  .search-row{
+    display:flex;
+    gap:10px;
+  }
+  input#q{
+    flex:1;
+    font-family:'Cairo', sans-serif;
+    font-size:16.5px;
+    padding:15px 18px;
+    border-radius:8px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    outline:none;
+    transition:box-shadow .15s, border-color .15s;
+  }
+  input#q:focus{ border-color:var(--green-2); box-shadow:0 0 0 4px rgba(11,77,58,0.10);}
+  button.btn{
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:15.5px;
+    padding:0 24px;
+    border-radius:8px;
+    border:none;
+    background:var(--green);
+    color:#F4EBCF;
+    cursor:pointer;
+    transition:background .15s, transform .1s;
+  }
+  button.btn:hover{ background:var(--green-deep); }
+  button.btn:active{ transform:scale(.97); }
+  .hint{ font-size:13px; color:var(--ink-soft); margin:11px 2px 0; opacity:.85; }
+
+  #empty-state{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:15px;
+    padding:14px 4px 0;
+  }
+
+  #matches{ margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+  .match-item{
+    text-align:right;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 15px;
+    cursor:pointer;
+    font-size:15px;
+    transition:background .12s, border-color .12s;
+  }
+  .match-item:hover{ background:#fff8e6; border-color:var(--gold); }
+  .match-item .seat{ color:var(--green-deep); font-weight:800; margin-left:10px; font-variant-numeric:tabular-nums; }
+
+  #result{ margin-top:24px; display:none; animation:riseIn .5s ease both; }
+  .result-head{
+    text-align:center;
+    border-bottom:1.5px dashed var(--line);
+    padding-bottom:16px; margin-bottom:16px;
+  }
+  .result-head .name{ font-size:22px; font-weight:800; color:var(--ink); }
+  .result-head .seat{ font-size:13.5px; color:var(--ink-soft); margin-top:4px; font-variant-numeric:tabular-nums; }
+  table.rows{ width:100%; border-collapse:collapse; font-size:15px; }
+  table.rows td{ padding:9px 4px; border-bottom:1px solid #ecdfbc; }
+  table.rows td:first-child{ color:var(--ink-soft); width:45%; }
+  table.rows td:last-child{ font-weight:700; text-align:left; font-variant-numeric:tabular-nums; }
+
+  .stamp-wrap{ text-align:center; margin:2px 0 20px; position:relative; height:130px; }
+  .stamp{
+    position:relative;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:124px; height:124px; border-radius:50%;
+    border:3px solid currentColor;
+    font-family:'Aref Ruqaa', serif;
+    font-size:21px; font-weight:700;
+    transform:scale(0) rotate(-18deg);
+    animation:stampDown .5s cubic-bezier(.16,1.6,.4,1) forwards;
+    box-shadow:0 0 0 3px currentColor inset, 0 8px 18px -6px currentColor;
+    background:
+      radial-gradient(circle at 35% 30%, currentColor 0, transparent 2px) 18px 22px,
+      radial-gradient(circle at 60% 70%, currentColor 0, transparent 1.6px) 30px 40px;
+    background-size:14px 14px;
+    background-blend-mode:normal;
+    opacity:.97;
+  }
+  .stamp.pass{ color:var(--green); }
+  .stamp.retake{ color:var(--gold); }
+  .stamp.fail{ color:var(--red); }
+  .stamp.neutral{ color:var(--green-deep); }
+  @keyframes stampDown{
+    0%{ transform:scale(1.7) rotate(-18deg); opacity:0; }
+    55%{ transform:scale(0.9) rotate(-9deg); opacity:1; }
+    100%{ transform:scale(1) rotate(-7deg); opacity:1; }
+  }
+
+  .spark{
+    position:absolute; top:50%; left:50%; width:6px; height:6px; border-radius:50%;
+    background:var(--gold); pointer-events:none;
+    animation:sparkOut .7s ease-out forwards;
+  }
+  @keyframes sparkOut{
+    to{ transform:translate(var(--tx), var(--ty)) scale(0); opacity:0; }
+  }
+
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes emblemSpin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+  }
+
+  footer{
+    margin-top:auto;
+    padding:20px;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:center;
+    opacity:.8;
+  }
+
+  /* ---------- admin ---------- */
+  #admin-panel{ display:none; }
+  #admin-panel.open{ display:block; }
+  .admin-box{
+    max-width:600px; width:100%; margin:40px 16px 40px; background:#FBF6E7;
+    border:1.5px dashed var(--gold); border-radius:10px; padding:26px;
+  }
+  .admin-box h2{ font-family:'Aref Ruqaa', serif; color:var(--green-deep); margin-top:0; font-size:26px; }
+  .drop{
+    border:2px dashed var(--line); border-radius:8px; padding:28px; text-align:center;
+    background:#fff; cursor:pointer; font-size:14.5px; color:var(--ink-soft);
+    transition:border-color .15s, background .15s;
+  }
+  .drop:hover{ border-color:var(--green-2); background:#fff8e6; }
+  .admin-status{ font-size:14px; margin-top:12px; white-space:pre-line; line-height:1.6; }
+  .preview-table{ width:100%; border-collapse:collapse; font-size:12.5px; margin-top:12px; overflow-x:auto; display:block; }
+  .preview-table th, .preview-table td{ border:1px solid var(--line); padding:5px 7px; white-space:nowrap; }
+  .admin-actions{ display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  #site-view.hidden{ display:none; }
+
+  @media (max-width:480px){
+    .card{ padding:22px 18px; }
+    header.hero{ padding:40px 16px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">وزارة التربية والتعليم — نتيجة الصف الثالث الثانوي (العامة)</div>
+
+<div id="site-view">
+  <header class="hero">
+    <svg class="emblem" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#AD8434" stroke-width="1.4" stroke-dasharray="2 6"/>
+      <circle cx="50" cy="50" r="36" stroke="#0B4D3A" stroke-width="2"/>
+      <circle cx="50" cy="50" r="30" stroke="#AD8434" stroke-width="1"/>
+      <path d="M50 20 L54 44 L50 50 L46 44 Z" fill="#0B4D3A"/>
+      <path d="M50 80 L54 56 L50 50 L46 56 Z" fill="#0B4D3A"/>
+      <path d="M20 50 L44 46 L50 50 L44 54 Z" fill="#0B4D3A"/>
+      <path d="M80 50 L56 46 L50 50 L56 54 Z" fill="#0B4D3A"/>
+      <circle cx="50" cy="50" r="7" fill="#AD8434"/>
+    </svg>
+    <span class="eyebrow">استعلام فوري ومباشر</span>
+    <h1>نتيجتك… بضغطة واحدة</h1>
+    <p class="sub">اكتب رقم جلوسك أو اسمك، وشوف نتيجتك في ثانية، من غير ما تفتح ملف إكسيل أو تدوّر في الزحمة.</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="card">
+    <div class="search-row">
+      <input id="q" type="text" placeholder="رقم الجلوس أو الاسم بالكامل أو جزء منه…" autocomplete="off" inputmode="search">
+      <button class="btn" id="search-btn">دوّر</button>
+    </div>
+    <div class="hint">مثال: 123456 — أو اكتب اسمك زي "محمد أحمد السيد"</div>
+
+    <div id="empty-state" style="display:none;">
+      النتيجة لسه متحطتش على الموقع، تابع قريب.
+    </div>
+
+    <div id="matches"></div>
+
+    <div id="result">
+      <div class="stamp-wrap"><div id="stamp" class="stamp neutral">—</div></div>
+      <div class="result-head">
+        <div>
+          <div class="name" id="r-name"></div>
+          <div class="seat" id="r-seat"></div>
+        </div>
+      </div>
+      <table class="rows" id="r-table"></table>
+    </div>
+  </div>
+
+  <footer>
+    الموقع بيقرأ من ملف النتيجة الرسمي مباشرة — مفيش بياناتك بتتبعت لأي حد، كل حاجة بتشتغل جوه المتصفح بتاعك.
+  </footer>
+</div>
+
+<div id="admin-panel">
+  <div class="admin-box">
+    <h2>لوحة الإدارة — رفع ملف النتيجة</h2>
+    <p style="font-size:14px;color:#5c5648;">
+      ارفع ملف الإكسيل الرسمي (رقم الجلوس + الاسم + الدرجات). الموقع هيتعرف على الأعمدة لوحده،
+      وبعدين هتقدر تنزّل نسخة جاهزة من نفس الملف ده وفيها النتيجة متحطة جواها، تنشرها فورًا.
+    </p>
+    <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display:none;">
+    <div class="drop" id="drop-zone">اضغط هنا واختار ملف الإكسيل (.xlsx / .xls / .csv)</div>
+    <div class="admin-status" id="admin-status"></div>
+    <div id="preview-holder"></div>
+    <div class="admin-actions" id="admin-actions" style="display:none;">
+      <button class="btn" id="download-btn">تنزيل نسخة الموقع الجاهزة بالنتيجة</button>
+      <button class="btn" id="try-btn" style="background:var(--gold);">جرّب البحث دلوقتي (مؤقت)</button>
+    </div>
+    <p class="hint" style="margin-top:16px;">
+      ملحوظة: النسخة اللي بتحمّلها من هنا هي اللي فيها النتيجة فعليًا. ارفعها على أي استضافة مجانية
+      (زي GitHub Pages أو Netlify) عشان تبقى متاحة لكل الطلاب.
+    </p>
+  </div>
+</div>
+
+<script>
+let RESULTS = [];
+let SEAT_KEY = null, NAME_KEY = null;
+
+function normalizeArabic(s){
+  if(s===undefined || s===null) return "";
+  return String(s)
+    .replace(/[\u064B-\u0652]/g,"")
+    .replace(/[إأآا]/g,"ا")
+    .replace(/ى/g,"ي")
+    .replace(/ة/g,"ه")
+    .replace(/\s+/g," ")
+    .trim()
+    .toLowerCase();
+}
+
+function detectKeys(headers){
+  let seat = headers.find(h=>/جلوس/.test(h)) || headers[0];
+  let name = headers.find(h=>/اسم/.test(h)) || headers[1];
+  return {seat, name};
+}
+
+function loadEmbedded(){
+  try{
+    const raw = document.getElementById('results-data').textContent.trim();
+    const data = JSON.parse(raw || "[]");
+    setResults(data);
+  }catch(e){ setResults([]); }
+}
+
+function setResults(data){
+  RESULTS = Array.isArray(data) ? data : [];
+  if(RESULTS.length){
+    const headers = Object.keys(RESULTS[0]);
+    const k = detectKeys(headers);
+    SEAT_KEY = k.seat; NAME_KEY = k.name;
+  }
+  document.getElementById('empty-state').style.display = RESULTS.length ? 'none' : 'block';
+}
+
+function statusInfo(row){
+  const values = Object.values(row).join(" ");
+  if(/راسب/.test(values)) return {cls:'fail', label:'راسب'};
+  if(/دور/.test(values)) return {cls:'retake', label:'الدور التاني'};
+  if(/ناجح/.test(values)) return {cls:'pass', label:'ناجح'};
+  return {cls:'neutral', label:'النتيجة'};
+}
+
+function showResult(row){
+  document.getElementById('matches').innerHTML = "";
+  const resultEl = document.getElementById('result');
+  resultEl.style.display = 'block';
+  document.getElementById('r-name').textContent = row[NAME_KEY] ?? "";
+  document.getElementById('r-seat').textContent = "رقم الجلوس: " + (row[SEAT_KEY] ?? "");
+
+  const tbl = document.getElementById('r-table');
+  tbl.innerHTML = "";
+  Object.keys(row).forEach(k=>{
+    if(k===NAME_KEY) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${k}</td><td>${row[k]}</td>`;
+    tbl.appendChild(tr);
+  });
+
+  const info = statusInfo(row);
+  const stamp = document.getElementById('stamp');
+  stamp.className = "stamp " + info.cls;
+  stamp.textContent = info.label;
+  // restart animation
+  stamp.style.animation = 'none'; void stamp.offsetWidth; stamp.style.animation = null;
+
+  if(info.cls === 'pass') spawnSparks();
+}
+
+function spawnSparks(){
+  const wrap = document.querySelector('.stamp-wrap');
+  document.querySelectorAll('.spark').forEach(s=>s.remove());
+  const colors = ['#AD8434', '#E3C878', '#0B4D3A'];
+  for(let i=0;i<14;i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 60 + Math.random()*50;
+    s.style.setProperty('--tx', Math.cos(angle)*dist + 'px');
+    s.style.setProperty('--ty', Math.sin(angle)*dist + 'px');
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = (Math.random()*0.15) + 's';
+    wrap.appendChild(s);
+    setTimeout(()=> s.remove(), 1200);
+  }
+}
+
+function showMatches(rows){
+  document.getElementById('result').style.display = 'none';
+  const box = document.getElementById('matches');
+  box.innerHTML = "";
+  rows.slice(0,20).forEach(row=>{
+    const div = document.createElement('div');
+    div.className = 'match-item';
+    div.innerHTML = `<span class="seat">${row[SEAT_KEY] ?? ""}</span> ${row[NAME_KEY] ?? ""}`;
+    div.onclick = ()=> showResult(row);
+    box.appendChild(div);
+  });
+}
+
+function doSearch(){
+  const q = document.getElementById('q').value.trim();
+  if(!q || !RESULTS.length) return;
+  if(/^\d+$/.test(q)){
+    const hit = RESULTS.find(r => String(r[SEAT_KEY]).trim() === q);
+    if(hit) showResult(hit);
+    else { document.getElementById('result').style.display='none'; showMatches([]); document.getElementById('matches').innerHTML = '<div class="hint">مفيش رقم جلوس زي ده.</div>'; }
+    return;
+  }
+  const nq = normalizeArabic(q);
+  const rows = RESULTS.filter(r => normalizeArabic(r[NAME_KEY]).includes(nq));
+  if(rows.length === 1) showResult(rows[0]);
+  else showMatches(rows);
+}
+
+document.getElementById('search-btn').onclick = doSearch;
+document.getElementById('q').addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
+
+loadEmbedded();
+
+/* ---------------- admin ---------------- */
+const ADMIN_PASSWORD = "Gxygfh#$4364";
+let adminUnlocked = false;
+let xlsxLoaded = false;
+
+function ensureXLSX(){
+  return new Promise((resolve, reject)=>{
+    if(xlsxLoaded && window.XLSX){ resolve(); return; }
+    const s = document.createElement('script');
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+    s.onload = ()=>{ xlsxLoaded = true; resolve(); };
+    s.onerror = ()=> reject(new Error("تعذّر تحميل مكتبة قراءة الإكسيل، تأكد من الاتصال بالإنترنت وحاول تاني."));
+    document.head.appendChild(s);
+  });
+}
+
+function showAdmin(show){
+  if(show && !adminUnlocked){
+    const attempt = prompt("اكتب باسورد لوحة الإدارة:");
+    if(attempt !== ADMIN_PASSWORD){
+      if(attempt !== null) alert("الباسورد غلط.");
+      location.hash = "";
+      document.getElementById('admin-panel').classList.remove('open');
+      document.getElementById('site-view').classList.remove('hidden');
+      return;
+    }
+    adminUnlocked = true;
+  }
+  document.getElementById('admin-panel').classList.toggle('open', show);
+  document.getElementById('site-view').classList.toggle('hidden', show);
+  if(show){
+    const status = document.getElementById('admin-status');
+    status.textContent = "جاري تجهيز أداة قراءة الإكسيل…";
+    ensureXLSX().then(()=>{ status.textContent = ""; }).catch(err=>{ status.textContent = err.message; });
+  }
+}
+window.addEventListener('hashchange', ()=> showAdmin(location.hash === '#admin'));
+showAdmin(location.hash === '#admin');
+
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+dropZone.onclick = ()=> fileInput.click();
+
+let parsedRecords = null;
+
+fileInput.addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const status = document.getElementById('admin-status');
+  status.textContent = "جاري قراءة الملف…";
+  ensureXLSX().then(()=>{
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    try{
+      const wb = XLSX.read(ev.target.result, {type:'array'});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, {defval:""});
+      if(!rows.length){ status.textContent = "الملف فاضي أو مفيهوش صفوف بيانات."; return; }
+      parsedRecords = rows;
+      const headers = Object.keys(rows[0]);
+      const k = detectKeys(headers);
+      status.textContent = `تمام ✅ اتقرا ${rows.length} صف.\nعمود رقم الجلوس: ${k.seat}\nعمود الاسم: ${k.name}\n(لو الأعمدة دي غلط، غيّر اسم العمود في ملف الإكسيل نفسه ليكون فيه كلمة "جلوس" أو "اسم" وارفعه تاني)`;
+
+      const previewHolder = document.getElementById('preview-holder');
+      const previewRows = rows.slice(0,5);
+      let html = '<table class="preview-table"><tr>' + headers.map(h=>`<th>${h}</th>`).join('') + '</tr>';
+      previewRows.forEach(r=>{ html += '<tr>' + headers.map(h=>`<td>${r[h]}</td>`).join('') + '</tr>'; });
+      html += '</table>';
+      previewHolder.innerHTML = html;
+
+      document.getElementById('admin-actions').style.display = 'flex';
+    }catch(err){
+      status.textContent = "حصل خطأ في قراءة الملف: " + err.message;
+    }
+  };
+  reader.readAsArrayBuffer(file);
+  }).catch(err=>{ status.textContent = err.message; });
+});
+
+document.getElementById('try-btn').onclick = ()=>{
+  if(!parsedRecords) return;
+  setResults(parsedRecords);
+  location.hash = "";
+  showAdmin(false);
+  document.getElementById('admin-status').textContent += "\n(البيانات شغالة دلوقتي للتجربة بس، لسه محتاج تنزّل النسخة الجاهزة عشان تبقى ثابتة للكل)";
+};
+
+document.getElementById('download-btn').onclick = ()=>{
+  if(!parsedRecords) return;
+  const dataScript = document.getElementById('results-data');
+  dataScript.textContent = JSON.stringify(parsedRecords);
+  const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([fullHtml], {type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "نتيجة-الثانوية-جاهزة.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+};
+</script>
+</body>
+</html>
